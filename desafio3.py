@@ -1,10 +1,15 @@
-numbers = list(map(int,input().split()))  
+#Desafio 3 - Encontrar Duplicados
 
-elements = set()
+def duplicateNumber(numbers):
 
-for element in numbers:
-    if element in elements:
-        print(element)
-        break
-    else:
-        elements.add(element)
+    #Set para checar duplicados em O(1)
+    seen = set()
+
+    for number in numbers:
+        if number in seen:
+            return(number)
+        seen.add(number)
+
+#Teste Local
+# numbers = list(map(int,input().split())) 
+# print(duplicateNumber(numbers))

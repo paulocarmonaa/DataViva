@@ -1,10 +1,11 @@
+#Desafio 2 - Verificador de Palíndromo
 
-word = input()
+def isPalindrome(word):
 
-reversed = word[::-1]
+    #Inverte a palavra e compara com o original
+    reverse = word[::-1]
+    return word == reverse
 
-if word == reversed:
-    print("true")
-else:
-    print("false")
-    
+#Teste Local
+# word = input()
+# print(isPalindrome(word))

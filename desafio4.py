@@ -1,30 +1,34 @@
-string = input()
-characters = list(string)
+#Desafio 4 - Validação de Parênteses
 
-stack = []
+def validString(string):
 
-for character in characters:
-    if character in ('[','{','('):
-        stack.append(character)
-    else:
-        if stack:
-            if character == ']':
-                if stack.pop() == '[':
-                    continue
-            elif character == '}':
-                if stack.pop() == '{':
-                    continue
-            elif character == ')':
-                if stack.pop() == '(':
-                    continue
+    #Usa dicionário para mapear parênteses de abertura para fechamento
+    #Pilha para controlar a ordem de fechamento (LIFO)
+    pairs = { '[':']','{':'}','(':')'}
+    stack = []
+
+    for character in string:
+
+        if character in pairs:
+            stack.append(character) #Adiciona parênteses de abertura na pilha
+        else:
+            if stack:
+                #Verifica se o parêntese de fechamento corresponde ao último de abertura na pilha
+                if pairs[stack.pop()] != character:
+                    print("Inválido")
+                    return
             else:
                 print("Inválido")
-                exit()
-        else:
-            print("Inválido")
-            exit()
+                return
+            
+    #Se a pilha está vazia todos os pares foram completos e a string é válida
+    if not stack:
+        print("Válido")
+    else:
+        print("Inválido")
 
-if not stack:
-    print("Válido")
-else:
-    print("Inválido")
+    return
+
+#Teste Local
+# string = input()
+# validString(string)
